@@ -85,9 +85,10 @@
         display: flex; align-items: center; justify-content: space-between;
         gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 600; letter-spacing: -.01em; }
+    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 600; letter-spacing: -.01em; min-height: 2.75rem; }
     .brand img { width: 30px; height: 30px; border-radius: 9px; }
     nav { display: flex; align-items: center; gap: 1.4rem; font-family: var(--mono); font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+    nav a { min-height: 2.75rem; display: inline-flex; align-items: center; }
     nav a:hover { color: var(--bronze); }
     @media (max-width: 760px) { nav a.hide-m { display: none; } }
     .theme-toggle {
@@ -164,11 +165,12 @@
 
     /* project */
     .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--mono); font-size: .7rem; }
-    .links a { min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid var(--line-2); }
+    .links a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line-2); }
     .links a:hover { color: var(--bronze); border-color: var(--bronze); }
 
     footer { border-top: 1px solid var(--line); padding: 1.2rem 0 2.6rem; font-family: var(--mono); font-size: .62rem; letter-spacing: .06em; color: var(--ink-3); }
     footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    footer a { min-height: 2.75rem; display: inline-flex; align-items: center; }
     footer a:hover { color: var(--bronze); }
 </style>
 </head>
