@@ -265,7 +265,7 @@
             </div>
             <dl class="rows">
                 <div><dt>Stored</dt><dd>On the device, in an encrypted database.</dd></div>
-                <div><dt>Network</dt><dd>No data is sent. A build from GitHub can check for a new version and sends only the version number; an F-Droid build makes no call.</dd></div>
+                <div><dt>Network</dt><dd>The app sends nothing. A build from GitHub can check for a new version and sends only the version number; an F-Droid build makes no call. This page has one first-party page-view counter: same origin, no cookie, no identifier, aggregate counts only.</dd></div>
                 <div><dt>Removal</dt><dd>Uninstalling removes the app and its database. There is no server copy to delete.</dd></div>
                 <div><dt>Source</dt><dd>AGPL-3.0, so any published change stays readable.</dd></div>
             </dl>
@@ -316,7 +316,7 @@
 
 <footer>
     <div class="wrap">
-        <span>Payanam · AGPL-3.0 · no accounts, no trackers</span>
+        <span>Payanam · AGPL-3.0 · no accounts, no third-party trackers</span>
         <span><a href="https://www.332321.xyz/">Aravinth · 332321.xyz</a></span>
     </div>
 </footer>
@@ -337,6 +337,85 @@
             root.setAttribute('data-theme', next);
             try { localStorage.setItem('payanam-theme', next); } catch (e) {}
             label();
+        });
+    })();
+</script>
+<script>
+    /* Web measurement. Payanam's features live in the Android/Linux build, so
+       nothing here reads user content: no trip names, dates, counts, notes or
+       locations. window.insights is defined by /e.js (deferred); the guard also
+       keeps local/offline shells safe when the collector is absent. */
+    (function () {
+        function track(name, value) {
+            if (typeof window.insights !== 'function') return;
+            if (value === undefined) window.insights(name);
+            else window.insights(name, value);
+        }
+
+        /* Entry: which sections a visitor actually reaches by scrolling (not a
+           tap, so `clk` cannot see it). Once per section, once per page load. */
+        var reached = {}, installReached = 0, intentFired = 0, abandonSent = 0;
+        var sections = ['features', 'screens', 'data', 'install', 'project'];
+        function mark(id) {
+            if (!id || reached[id]) return;
+            reached[id] = 1;
+            if (id === 'install') installReached = 1;
+            track('payanam:section_reached', id);
+        }
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                for (var i = 0; i < entries.length; i++) {
+                    if (entries[i].isIntersecting) mark(entries[i].target.id);
+                }
+            }, { threshold: 0.25 });
+            for (var s = 0; s < sections.length; s++) {
+                var el = document.getElementById(sections[s]);
+                if (el) io.observe(el);
+            }
+        } else {
+            /* Older engines: mark once a section's top passes 75% down the viewport. */
+            addEventListener('scroll', function () {
+                for (var i = 0; i < sections.length; i++) {
+                    var el = document.getElementById(sections[i]);
+                    if (el && el.getBoundingClientRect().top < innerHeight * 0.75) mark(sections[i]);
+                }
+            }, { passive: true });
+        }
+
+        /* Conversion: the first install/download link click. The value is the
+           CTA placement, not the platform — /e.js `out` already records the
+           destination host, so no platform/host data is duplicated here. */
+        document.addEventListener('click', function (ev) {
+            var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+            if (!a || intentFired) return;
+            var place = '';
+            if (a.closest('.hero .cta')) place = 'hero';
+            else if (a.closest('#install')) place = a.closest('p') ? 'guide' : 'card';
+            if (!place) return;
+            intentFired = 1;
+            track('payanam:install_intent', place);
+        }, { capture: true, passive: true });
+
+        /* Failure: a product image did not load. Role bucket only, never a
+           file name. Resource error events do not bubble, hence capture=true. */
+        var badAsset = {};
+        document.addEventListener('error', function (ev) {
+            var t = ev.target;
+            if (!t || t.tagName !== 'IMG') return;
+            var role = t.closest('.brand') ? 'icon'
+                : t.closest('.phone') ? 'hero'
+                : t.closest('.shots') ? 'shot' : '';
+            if (!role || badAsset[role]) return;
+            badAsset[role] = 1;
+            track('payanam:asset_failed', role);
+        }, true);
+
+        /* Abandonment: reached Install but left without any install intent. */
+        addEventListener('pagehide', function () {
+            if (installReached && !intentFired && !abandonSent) {
+                abandonSent = 1;
+                track('payanam:install_abandoned');
+            }
         });
     })();
 </script>
