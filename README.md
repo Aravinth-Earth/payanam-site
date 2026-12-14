@@ -13,7 +13,7 @@ App source stays in [Aravinth-Earth/Payanam](https://github.com/Aravinth-Earth/P
 | `CNAME` | The custom domain Pages serves |
 | `.github/workflows/pages.yml` | Deploys the repository root to GitHub Pages on every push to `main` |
 
-No build step, no dependencies, no external fonts, scripts or trackers.
+No build step, no dependencies, no external fonts or scripts. The only measurement is one first-party, same-origin page-view counter: no cookie, no identifier, aggregate counts only.
 
 ## Deploying
 
