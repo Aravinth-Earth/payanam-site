@@ -182,6 +182,7 @@
             <a class="hide-m" href="#features">Features</a>
             <a class="hide-m" href="#screens">Screenshots</a>
             <a href="#install">Install</a>
+            <a id="lang" href="?lang=ta" hreflang="ta" lang="ta">தமிழ்</a>
             <button class="theme-toggle" type="button" id="theme" aria-label="Switch to the light theme">
                 <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
                 <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg>
@@ -283,7 +284,7 @@
                 </article>
                 <article class="card">
                     <h3>Direct download</h3>
-                    <p>Android APK and Linux <code>.deb</code> from GitHub Releases. Checksums and install steps are in <a href="https://github.com/Aravinth-Earth/Payanam/blob/main/INSTALL.md">INSTALL.md</a>.</p>
+                    <p data-i18n-html>Android APK and Linux <code>.deb</code> from GitHub Releases. Checksums and install steps are in <a href="https://github.com/Aravinth-Earth/Payanam/blob/main/INSTALL.md">INSTALL.md</a>.</p>
                     <a class="btn ghost" href="https://github.com/Aravinth-Earth/Payanam/releases">Open releases</a>
                 </article>
             </div>
@@ -319,14 +320,137 @@
 </footer>
 
 <script>
+    /** The page's own words in Tamil. English stays the source and the default. */
+    var TA = {
+        "Payanam keeps tasks, habits, time and notes in one place, on your device. Free and open source on F-Droid.": "Payanam பணிகள், பழக்கங்கள், நேரம் மற்றும் குறிப்புகளை உங்கள் சாதனத்திலேயே, ஒரே இடத்தில் வைத்திருக்கிறது. F-Droid இல் இலவசம் மற்றும் திறந்த மூலம்.",
+        "Tasks, habits, time and notes in one place. Stored on your device, with no account.": "பணிகள், பழக்கங்கள், நேரம் மற்றும் குறிப்புகள் ஒரே இடத்தில். உங்கள் சாதனத்தில் சேமிக்கப்படுகிறது; கணக்கு தேவையில்லை.",
+        "Primary": "முதன்மை",
+        "Switch to the light theme": "வெளிச்சமான தீமுக்கு மாறு",
+        "Payanam time screen: activities on a day timeline": "Payanam நேரத் திரை: ஒரு நாளின் நேரக்கோட்டில் செயல்பாடுகள்",
+        "Habits screen: daily scores, streaks and a grid of check-ins": "பழக்கங்கள் திரை: தினசரி மதிப்பெண்கள், தொடர் நாட்கள் மற்றும் சரிபார்ப்புகளின் கட்டம்",
+        "Tasks screen: a list with due dates and progress": "பணிகள் திரை: கடைசி தேதிகள் மற்றும் முன்னேற்றத்துடன் ஒரு பட்டியல்",
+        "Insights screen: charts for a life dimension": "நுண்ணறிவுகள் திரை: வாழ்க்கைப் பரிமாணம் ஒன்றிற்கான வரைபடங்கள்",
+        "Payanam — a private life tracker for Android and Linux": "Payanam — Android மற்றும் Linux க்கான தனிப்பட்ட வாழ்க்கைக் கண்காணிப்பு",
+        "A private life tracker for Android and Linux.": "Android மற்றும் Linux க்கான தனிப்பட்ட வாழ்க்கைக் கண்காணிப்பு.",
+        "Keep tasks, habits, time and notes in one place. Everything is stored on your device, and there is no account to create.": "பணிகள், பழக்கங்கள், நேரம் மற்றும் குறிப்புகளை ஒரே இடத்தில் வைத்திருங்கள். எல்லாம் உங்கள் சாதனத்தில் சேமிக்கப்படுகிறது; உருவாக்க வேண்டிய கணக்கு எதுவும் இல்லை.",
+        "Free and open source": "இலவசம் மற்றும் திறந்த மூலம்",
+        "What is inside": "உள்ளே என்ன உள்ளது",
+        "Five parts of the same record, in one database on the device.": "சாதனத்திலுள்ள ஒரே தரவுத்தளத்தில், ஒரே பதிவின் ஐந்து பகுதிகள்.",
+        "A list that holds": "வைத்திருக்கும் ஒரு பட்டியல்",
+        "Due dates, notes and reminders that fire while the phone is locked.": "கடைசி தேதிகள், குறிப்புகள் மற்றும் தொலைபேசி பூட்டப்பட்டிருக்கும்போது ஒலிக்கும் நினைவூட்டல்கள்.",
+        "Daily check-ins": "தினசரி சரிபார்ப்புகள்",
+        "Streaks and scores per habit. Skipped days are recorded as skipped.": "ஒவ்வொரு பழக்கத்திற்கும் தொடர் நாட்கள் மற்றும் மதிப்பெண்கள். தவிர்க்கப்பட்ட நாட்கள் தவிர்க்கப்பட்டதாகப் பதிவாகும்.",
+        "A timer and a timeline": "ஒரு டைமர் மற்றும் ஒரு நேரக்கோடு",
+        "Start an activity, stop it later, and read the day as a timeline.": "ஒரு செயல்பாட்டைத் தொடங்கி, பின்னர் நிறுத்தி, அந்த நாளை நேரக்கோடாகப் படியுங்கள்.",
+        "Notes by the day": "நாள் வாரியான குறிப்புகள்",
+        "Write against a date, next to the tasks and time entries it belongs to.": "ஒரு தேதிக்கு எதிராக, அது சேர்ந்த பணிகள் மற்றும் நேரப் பதிவுகளுக்கு அருகில் எழுதுங்கள்.",
+        "Charts per dimension": "பரிமாணம் வாரியான வரைபடங்கள்",
+        "Each dimension you define gets its own chart, drawn from your entries.": "நீங்கள் வரையறுக்கும் ஒவ்வொரு பரிமாணத்திற்கும் உங்கள் பதிவுகளிலிருந்து வரையப்படும் தனி வரைபடம்.",
+        "Screenshots": "திரைப்பிடிப்புகள்",
+        "Taken from the Android build, version 1.1.": "Android பதிப்பு 1.1 இலிருந்து எடுக்கப்பட்டவை.",
+        "Habits": "பழக்கங்கள்",
+        "Tasks": "பணிகள்",
+        "Insights": "நுண்ணறிவுகள்",
+        "Where the data lives": "தரவு எங்கே உள்ளது",
+        "Stored": "சேமிப்பு",
+        "On the device, in an encrypted database.": "சாதனத்தில், மறையாக்கப்பட்ட தரவுத்தளத்தில்.",
+        "Network": "வலைப்பிணைப்பு",
+        "No data is sent. A build from GitHub can check for a new version and sends only the version number; an F-Droid build makes no call.": "எந்தத் தரவும் அனுப்பப்படவில்லை. GitHub இலிருந்து பெறப்பட்ட பதிப்பு புதிய பதிப்பு உள்ளதா எனச் சரிபார்க்கலாம்; அது பதிப்பு எண்ணை மட்டுமே அனுப்பும். F-Droid பதிப்பு எந்த அழைப்பையும் செய்யாது.",
+        "Removal": "நீக்குதல்",
+        "Uninstalling removes the app and its database. There is no server copy to delete.": "நிறுவல் நீக்கினால் செயலியும் அதன் தரவுத்தளமும் அகற்றப்படும். நீக்குவதற்குச் சேவையக நகல் எதுவும் இல்லை.",
+        "Source": "மூலம்",
+        "AGPL-3.0, so any published change stays readable.": "AGPL-3.0, எனவே வெளியிடப்படும் எந்த மாற்றமும் படிக்கக்கூடியதாகவே இருக்கும்.",
+        "Install": "நிறுவல்",
+        "Two options. Both are the same app, built from the same source.": "இரண்டு வழிகள். இரண்டும் ஒரே மூலத்திலிருந்து கட்டப்பட்ட அதே செயலி.",
+        "The store builds the app and handles updates. Recommended for Android.": "கடை செயலியைக் கட்டி, புதுப்பிப்புகளைக் கவனிக்கிறது. Android க்கு பரிந்துரைக்கப்படுகிறது.",
+        "Direct download": "நேரடிப் பதிவிறக்கம்",
+        "Android 9 or newer": "Android 9 அல்லது அதற்குப் புதியது",
+        "Linux x86-64 for the .deb": ".deb க்கு Linux x86-64",
+        "No account, no registration": "கணக்கு இல்லை, பதிவு இல்லை",
+        "Project": "திட்டம்",
+        "Payanam is written and maintained by Aravinth. Sync is planned and will be optional and end-to-end encrypted; the core app stays local.": "Payanam ஐ எழுதி பராமரிப்பவர் Aravinth. ஒத்திசைவு திட்டமிடப்பட்டுள்ளது; அது விருப்பத் தேர்வாகவும் முழுமையாக மறையாக்கப்பட்டதாகவும் இருக்கும். முக்கிய செயலி உள்ளூரிலேயே இருக்கும்.",
+        "Features": "அம்சங்கள்",
+        "Install from F-Droid": "F-Droid இலிருந்து நிறுவு",
+        "Download for Linux": "Linux க்குப் பதிவிறக்கு",
+        "Time": "நேரம்",
+        "Journal": "இதழ்",
+        "Open the F-Droid listing": "F-Droid பட்டியலைத் திற",
+        "Open releases": "வெளியீடுகளைத் திற",
+        "Changelog": "மாற்றப் பதிவு",
+        "Issues": "சிக்கல்கள்",
+        "Vision": "நோக்கம்",
+        "Payanam · AGPL-3.0 · no accounts, no trackers": "Payanam · AGPL-3.0 · கணக்குகள் இல்லை, கண்காணிப்பிகள் இல்லை",
+        "Payanam — a private life tracker": "Payanam — தனிப்பட்ட வாழ்க்கைக் கண்காணிப்பு",
+        "Switch to the dark theme": "இருண்ட தீமுக்கு மாறு",
+        "Skip to content": "உள்ளடக்கத்திற்குச் செல்",
+        "Android APK and Linux <code>.deb</code> from GitHub Releases. Checksums and install steps are in <a href=\"https://github.com/Aravinth-Earth/Payanam/blob/main/INSTALL.md\">INSTALL.md</a>.": "GitHub Releases இலிருந்து Android APK மற்றும் Linux <code>.deb</code>. செக்சம்களும் நிறுவல் படிகளும் <a href=\"https://github.com/Aravinth-Earth/Payanam/blob/main/INSTALL.md\">INSTALL.md</a> இல் உள்ளன."
+};
+
     (function () {
         var root = document.documentElement;
+        function collapse(text) { return text.replace(/\s+/g, ' ').trim(); }
+        function pick(list) {
+            for (var i = 0; i < list.length; i++) {
+                var tag = String(list[i]).toLowerCase();
+                if (tag === 'ta' || tag.indexOf('ta-') === 0) return 'ta';
+                if (tag === 'en' || tag.indexOf('en-') === 0) return 'en';
+            }
+            return 'en';
+        }
+        var asked = new URLSearchParams(location.search).get('lang');
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        var lang = (asked === 'ta' || asked === 'en') ? asked : pick(langs);
+        function T(text) {
+            return lang === 'ta' && Object.prototype.hasOwnProperty.call(TA, text) ? TA[text] : text;
+        }
+        if (lang === 'ta') {
+            root.lang = 'ta';
+            var blocks = document.querySelectorAll('[data-i18n-html]');
+            for (var b = 0; b < blocks.length; b++) {
+                var key = collapse(blocks[b].innerHTML);
+                if (Object.prototype.hasOwnProperty.call(TA, key)) blocks[b].innerHTML = TA[key];
+            }
+            var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            var node;
+            while ((node = walker.nextNode())) {
+                if (node.parentNode && (node.parentNode.nodeName === 'SCRIPT' || node.parentNode.nodeName === 'STYLE')) continue;
+                var raw = node.nodeValue;
+                var value = collapse(raw);
+                if (value && Object.prototype.hasOwnProperty.call(TA, value)) {
+                    var lead = raw.match(/^\s*/)[0];
+                    var tail = raw.match(/\s*$/)[0];
+                    node.nodeValue = lead + TA[value] + tail;
+                }
+            }
+            var elements = document.querySelectorAll('*');
+            for (var e = 0; e < elements.length; e++) {
+                var el = elements[e];
+                for (var a = 0; a < 3; a++) {
+                    var name = ['alt', 'aria-label', 'title'][a];
+                    var current = el.getAttribute(name);
+                    if (current && Object.prototype.hasOwnProperty.call(TA, collapse(current))) el.setAttribute(name, TA[collapse(current)]);
+                }
+            }
+            var metas = document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[property="og:title"]');
+            for (var m = 0; m < metas.length; m++) {
+                var content = metas[m].getAttribute('content');
+                if (content && Object.prototype.hasOwnProperty.call(TA, collapse(content))) metas[m].setAttribute('content', TA[collapse(content)]);
+            }
+        }
+        var toggle = document.getElementById('lang');
+        if (toggle) {
+            if (lang === 'ta') {
+                toggle.textContent = 'English'; toggle.lang = 'en'; toggle.hreflang = 'en'; toggle.href = '?lang=en';
+            } else {
+                toggle.textContent = 'தமிழ்'; toggle.lang = 'ta'; toggle.hreflang = 'ta'; toggle.href = '?lang=ta';
+            }
+        }
+
         var btn = document.getElementById('theme');
         function label() {
-            btn.setAttribute('aria-label',
-                root.getAttribute('data-theme') === 'dark'
-                    ? 'Switch to the light theme'
-                    : 'Switch to the dark theme');
+            btn.setAttribute('aria-label', T(root.getAttribute('data-theme') === 'dark'
+                ? 'Switch to the light theme'
+                : 'Switch to the dark theme'));
         }
         label();
         btn.addEventListener('click', function () {
